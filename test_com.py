@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import serial
 import time
-
+time_last_cmd_send = time.time()
 #init serial
 while True:
     try:
@@ -20,6 +20,10 @@ try:
         if ser.in_waiting > 0:
             msg = ser.readline().decode('utf-8').rstrip()
             print(msg)
+        time_now = time.time()
+        if time_now - time_last_cmd_send > 1.0:
+            time_last_cmd_send = time_now
+            ser.write("test\n".encode("utf-8"))
 except KeyboardInterrupt:
     print("closing serial comunication")
     ser.close()
