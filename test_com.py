@@ -10,7 +10,7 @@ while True:
 
         time.sleep(1)
         ser.reset_input_buffer()
-
+        break
     except serial.SerialException:
         print("could not connect to serial.Retrying in 1 second...")
         time.sleep(1)
