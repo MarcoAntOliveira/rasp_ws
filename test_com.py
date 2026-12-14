@@ -3,13 +3,27 @@ import serial
 import time
 
 #init serial
+while True:
+    try:
+        ser = serial.Serial('/dev/ttyUSB0', 115200, timeout=1.0)
+        print("successfully connected")
+
+        time.sleep(1)
+        ser.reset_input_buffer()
+
+    except serial.SerialException:
+        print("could not connect to serial.Retrying in 1 second...")
+        time.sleep(1)
 try:
-    ser = serial.Serial('/dev/ttyUSB0', 115200, timeout=1.0)
-    print("successfully connected")
+    while True:
+        time.sleep(0.01)
+        if ser.in_waiting > 0:
+            msg = ser.readline().decode('utf-8').rstrip()
+            print(msg)
+except KeyboardInterrupt:
+    print("closing serial comunication")
+    ser.close()
+    print("Exit program")
 
-    time.sleep(1)
-    ser.reset_input_buffer()
 
-except serial.SerialException:
-    print("could not connect to serial.Retrying in 1 second...")
-    time.sleep(1)
+
